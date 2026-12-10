@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-063517-F613-EvenFriendshipGraphThreeRealDominationRoots",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For every positive even integer $n$, does the domination polynomial $D(F_n,x)$ of the friendship graph $F_n$ have exactly three distinct real zeros?",
+          "title": "Alikhani–Brown–Jahari Question 3.1 on real roots of friendship graphs with an even number of triangles",
+          "value": "The question asks for the exact number of distinct real zeros of the ordinary domination polynomial throughout the family of friendship graphs formed from a positive even number of triangles."
+        },
+        "zh": {
+          "statement": "对每个正偶数 $n$，友谊图 $F_n$ 的支配多项式 $D(F_n,x)$ 是否恰有三个互不相同的实根？",
+          "title": "Alikhani、Brown 与 Jahari 的问题 3.1（偶数个三角形组成的友谊图的支配多项式实根数）",
+          "value": "该问题要求对由任意正偶数个三角形组成的友谊图确定普通支配多项式的互异实根数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. Alikhani",
+          "J. I. Brown",
+          "S. Jahari"
+        ],
+        "locator": "Alikhani–Brown–Jahari, Question 3.1, as restated in Rather, arXiv:2604.08998v2, §2, Open Problem 2.6(i), printed and PDF p. 4.\n\nAlikhani、Brown 与 Jahari 的问题 3.1。Rather 在 arXiv:2604.08998v2 第 2 节开放问题 2.6(i) 重述，见印刷及 PDF 第 4 页。",
+        "path": "README.md",
+        "prior_credit": "Alikhani, Brown, and Jahari posed Question 3.1. Rather proved the affirmative answer in Theorem 3.1 of arXiv:2604.08998v2 (§3, printed and PDF pp. 5–6), identifying $0$ and one simple root in each of $(-2,-1)$ and $(-1,0)$ as the three real roots.\n\nAlikhani、Brown 与 Jahari 提出问题 3.1。Rather 在 arXiv:2604.08998v2 第 3 节定理 3.1（印刷及 PDF 第 5–6 页）给出肯定证明，三个实根分别是 $0$、$(-2,-1)$ 中的一个单根和 $(-1,0)$ 中的一个单根。",
+        "revision": "038b8203a1c64a5bca6bf48bdcf6241f4a9758e1",
+        "sha256": "2d471565d42320fdc9b3032ed2fb4f714065cf471baca85277aa76727ed73186"
+      },
+      "state": "preparing",
+      "target_digest": "a2200d7b00b1f91cc993dba7e0050c4cff82e6138fe0ac5838056986c5e6425a"
+    }
+  }
 }
