@@ -24,6 +24,30 @@
           "value": "该问题要求对由任意正偶数个三角形组成的友谊图确定普通支配多项式的互异实根数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first eligible count is two. The real root at zero is included, and each of the source theorem’s two open intervals supplies a distinct additional root.",
+        "correspondence": {
+          "conclusion": "The affirmative proposition requires exactly three distinct real zeros of the ordinary domination polynomial for every admissible triangle count.",
+          "correspondence": "The Option vertex type realizes the hub and outer pairs. The filter and sum define the counting polynomial. The real IsRoot set and ncard express its distinct-real-zero count.",
+          "definitions": "Pages 1 and 3 specify ordinary domination and its counting polynomial, the common-hub friendship graph, and the convention of distinct zeros.",
+          "hypotheses": "The friendship family is indexed by integers at least one in section 2. Question 3.1 adds that the triangle count is even.",
+          "reviewer": "site-review-feuttXK9lrlgELtMARpWlLNAmYJ7MQ3-0kUANHvZFtA",
+          "scope": "The proposition is the root count in Open Problem 2.6(i). Theorem 3.1 also locates the roots and supplies simplicity of the two nonzero roots. Corollary 3.2 concerns their later variation.",
+          "source_statement": "Rather arXiv:2604.08998v2, Open Problem 2.6(i), page 4, restates Alikhani, Brown, and Jahari Question 3.1."
+        },
+        "dependencies": "The target imports Mathlib and defines its own friendship adjacency and ordinary dominating-subset sum. The source correspondence uses sections 1 and 2 and the answer in Theorem 3.1.",
+        "domains": "The triangle count is a natural number restricted by positivity and parity. Finite subsets use the actual vertices of the graph, and the polynomial and root variable are real.",
+        "evidence": {
+          "audit_sha256": "f0c799d2480631c6cecedcc6aaac22ec5d3fb10403e7cdb81acaeb0f62f1ea87",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e2b010426b48c625e865110a1953cdf49944ef897e10c7fb0616371c05b1033d"
+        },
+        "nonvacuity": "Positive even indices exist and the full vertex set dominates each graph. Its unique highest-degree monomial ensures finite real root sets.",
+        "preparer": "site-publication-038b8203a1c64a5bca6bf48bdcf6241f4a9758e1",
+        "reviewer": "site-review-feuttXK9lrlgELtMARpWlLNAmYJ7MQ3-0kUANHvZFtA",
+        "source_sha256": "2d471565d42320fdc9b3032ed2fb4f714065cf471baca85277aa76727ed73186",
+        "target_digest": "a2200d7b00b1f91cc993dba7e0050c4cff82e6138fe0ac5838056986c5e6425a"
+      },
       "source": {
         "authors": [
           "S. Alikhani",
@@ -36,7 +60,7 @@
         "revision": "038b8203a1c64a5bca6bf48bdcf6241f4a9758e1",
         "sha256": "2d471565d42320fdc9b3032ed2fb4f714065cf471baca85277aa76727ed73186"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a2200d7b00b1f91cc993dba7e0050c4cff82e6138fe0ac5838056986c5e6425a"
     }
   }
