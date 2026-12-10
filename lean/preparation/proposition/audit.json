@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the construction gives one triangle. The even-order assertion first applies at n = 2, when the graph has five vertices.",
+      "clause": "friendship-graph",
+      "conclusion": "The hub joins every outer vertex. Two outer vertices have an edge exactly when their triangle indices agree and their Boolean labels differ.",
+      "definitions": "The vertex none represents the common hub. A vertex some (i, b) records a triangle index and one of its two distinct outer vertices.",
+      "dependencies": "The model uses Mathlib SimpleGraph with symmetry and looplessness verified in the definition. The paper gives the same construction in section 2, page 3.",
+      "hypotheses": "The paper defines the family for n at least one. The universal target enforces this condition and even parity before asserting the root count.",
+      "nonvacuity": "The hub exists for every n, and Fin 2 indexes two outer pairs for an actual graph satisfying both antecedents of the target.",
+      "quantifiers": "The construction gives one graph for each triangle count in the domain fixed in section 2, with one outer pair for each element of Fin n.",
+      "scope_and_credit": "Rather section 2, page 3, states the hub construction and its equivalent join description. The finite vertex labeling implements that construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset fails the condition at the hub. The full vertex set passes because every vertex satisfies the membership disjunct.",
+      "clause": "ordinary-domination",
+      "conclusion": "A subset passes the filter exactly when its closed neighborhood covers the vertex set, which is the section 2 restatement of ordinary domination.",
+      "definitions": "The membership disjunct covers all vertices in the set. For an outside vertex the neighbor disjunct is required, as in section 1, page 1.",
+      "dependencies": "The filter uses the frozen graph adjacency and Finset membership. The equivalent definitions appear on pages 1 and 3 of the fixed paper.",
+      "hypotheses": "The powerset supplies subsets of the full finite vertex type. Adjacency is the adjacency relation of the simple undirected friendship graph.",
+      "nonvacuity": "The singleton consisting of the hub passes the predicate because the hub is included and every outer vertex is adjacent to it.",
+      "quantifiers": "For every vertex of the graph, the Lean predicate requires membership in the chosen subset or the existence of an adjacent vertex in that subset.",
+      "scope_and_credit": "The audited predicate is the ordinary domination definition used by Rather and by the question attributed to Alikhani, Brown, and Jahari.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient vanishes because the hub excludes empty domination. The full vertex set is the sole contributor at degree 2n+1.",
+      "clause": "domination-polynomial",
+      "conclusion": "The finite sum in Polynomial over the reals is precisely the ordinary domination polynomial defined by the counting series on page 1.",
+      "definitions": "Each retained S contributes X raised to S.card. Collecting equal degrees yields the coefficient d(G,i), the count of dominating sets of size i.",
+      "dependencies": "The construction uses Mathlib finite powersets and real polynomials. The graph and the defining filter supply the full counting input.",
+      "hypotheses": "The graph has one hub and two vertices per triangle, so the sum has finitely many terms and its exponents are the cardinalities of the selected subsets.",
+      "nonvacuity": "The full vertex set contributes a leading coefficient of one, so the polynomial is nonzero and its real root set is finite.",
+      "quantifiers": "The powerset of the finite universal set enumerates all vertex subsets once. The filter retains every subset satisfying ordinary domination.",
+      "scope_and_credit": "Section 1 defines the coefficient counts. Theorem 2.2 gives the closed formula for the same polynomial, which the Lean target defines by counting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target starts at n = 2, omits n = 0 by positivity, and omits odd n by parity. The real zero at x = 0 is included in the root set.",
+      "clause": "three-distinct-real-zeros",
+      "conclusion": "The equality to 3 asserts the affirmative proposition from Question 3.1. Theorem 3.1 states exhaustively that 0 and one zero in each of two disjoint intervals are the real zeros.",
+      "definitions": "Polynomial.IsRoot means evaluation at x is zero. Set.ncard takes the cardinality of the set of such x, so each distinct real zero contributes once.",
+      "dependencies": "The frozen target uses Mathlib, the explicit graph, and its subset-count polynomial. The written affirmative result is Rather Theorem 3.1 on pages 5 and 6.",
+      "hypotheses": "The guards 1 ≤ n and Even n combine the domain on page 3 with the parity restriction in Open Problem 2.6(i) on page 4.",
+      "nonvacuity": "Two is a positive even natural number. At each admissible n the polynomial is nonzero by the full-set contribution, so the root-set cardinality is the ordinary finite count.",
+      "quantifiers": "The outer universal binder ranges over every natural triangle count. The real variable ranges over the entire real line in the root set.",
+      "scope_and_credit": "Alikhani, Brown, and Jahari posed Question 3.1 in 2016. Rather restated it in Open Problem 2.6(i) and proved the exact count in Theorem 3.1. Root intervals, simplicity, and Corollary 3.2 provide additional conclusions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e2b010426b48c625e865110a1953cdf49944ef897e10c7fb0616371c05b1033d",
+  "repository": "lean4human/L4H-20261210-063517-F613-EvenFriendshipGraphThreeRealDominationRoots",
+  "reviewer_operation": "site-review-feuttXK9lrlgELtMARpWlLNAmYJ7MQ3-0kUANHvZFtA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Lean account for the full question in Rather Open Problem 2.6(i) on page 4. Section 2 supplies the positive triangle count, hub construction, and distinct-zero convention. Section 1 supplies the ordinary domination predicate and counting polynomial. The target retains the universal even-index restriction and counts the entire real zero set. Theorem 3.1 gives the affirmative answer and additional root locations and simplicity. The paper credits Question 3.1 to Alikhani, Brown, and Jahari in reference [7].",
+  "source_digest": "2d471565d42320fdc9b3032ed2fb4f714065cf471baca85277aa76727ed73186",
+  "target_id": "proposition"
+}

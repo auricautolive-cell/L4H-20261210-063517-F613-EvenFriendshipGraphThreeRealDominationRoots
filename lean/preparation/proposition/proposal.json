@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, form $F_n$ from $n$ triangles by identifying one vertex of each triangle to obtain a common hub. The other vertices are all distinct.",
+      "id": "friendship-graph",
+      "lean_fragment": "    Option (Fin n × Bool) → Option (Fin n × Bool) → Prop\n  | none, none => False\n  | none, some _ => True\n  | some _, none => True\n  | some u, some v => u.1 = v.1 ∧ u.2 ≠ v.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $S\\subseteq V(G)$ dominates $G$ if every vertex outside $S$ has a neighbor in $S$.",
+      "id": "ordinary-domination",
+      "lean_fragment": "(fun S => ∀ v, v ∈ S ∨ ∃ w ∈ S, G.Adj v w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$D(G,x)=\\sum_{\\substack{S\\subseteq V(G)\\\\ S\\text{ dominates }G}}x^{|S|}.$$",
+      "id": "domination-polynomial",
+      "lean_fragment": "  let dominatingSets := (Finset.univ : Finset (Option (Fin n × Bool))).powerset.filter\n    (fun S => ∀ v, v ∈ S ∨ ∃ w ∈ S, G.Adj v w)\n  exact dominatingSets.sum (fun S => (Polynomial.X : Polynomial ℝ) ^ S.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive even integer $n$, does the domination polynomial $D(F_n,x)$ of the friendship graph $F_n$ have exactly three distinct real zeros?",
+      "id": "three-distinct-real-zeros",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → Even n →\n    Set.ncard {x : ℝ | (FriendshipDominationRootTarget.polynomial n).IsRoot x} = 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-038b8203a1c64a5bca6bf48bdcf6241f4a9758e1",
+  "reading": {
+    "en": {
+      "contribution": "The formal target constructs each friendship graph at its common hub, counts all ordinary dominating subsets, and states the affirmative real-root count as a cardinality equality.",
+      "credit": "Alikhani, Brown, and Jahari posed Question 3.1 in 2016. Bilal Ahmad Rather restated it as Open Problem 2.6(i) and gave its affirmative written proof in Theorem 3.1.",
+      "motivation": "The question asks for the exact number of distinct real domination roots across the entire family of friendship graphs with a positive even number of triangles.",
+      "statement": "For every positive even integer $n$, does the domination polynomial $D(F_n,x)$ of the friendship graph $F_n$ have exactly three distinct real zeros?",
+      "title": "Alikhani–Brown–Jahari Question 3.1 on real roots of friendship graphs with an even number of triangles"
+    },
+    "zh": {
+      "contribution": "形式化目标用公共顶点构造友谊图，对全部普通支配集按基数计数，并以实根集合的基数等式陈述肯定命题。",
+      "credit": "Alikhani、Brown 与 Jahari 于 2016 年提出问题 3.1。Bilal Ahmad Rather 在开放问题 2.6(i) 重述原题，并在定理 3.1 给出肯定的书面证明。",
+      "motivation": "原题要求对任意正偶数个三角形组成的友谊图，确定普通支配多项式的互异实根数。",
+      "statement": "对每个正偶数 $n$，友谊图 $F_n$ 的支配多项式 $D(F_n,x)$ 是否恰有三个互不相同的实根？",
+      "title": "Alikhani、Brown 与 Jahari 的问题 3.1（偶数个三角形组成的友谊图的支配多项式实根数）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-063517-F613-EvenFriendshipGraphThreeRealDominationRoots",
+  "review_scope": {
+    "boundary_cases": "The first eligible count is two. The real root at zero is included, and each of the source theorem’s two open intervals supplies a distinct additional root.",
+    "correspondence": {
+      "conclusion": "The affirmative proposition requires exactly three distinct real zeros of the ordinary domination polynomial for every admissible triangle count.",
+      "correspondence": "The Option vertex type realizes the hub and outer pairs. The filter and sum define the counting polynomial. The real IsRoot set and ncard express its distinct-real-zero count.",
+      "definitions": "Pages 1 and 3 specify ordinary domination and its counting polynomial, the common-hub friendship graph, and the convention of distinct zeros.",
+      "hypotheses": "The friendship family is indexed by integers at least one in section 2. Question 3.1 adds that the triangle count is even.",
+      "reviewer": "site-review-feuttXK9lrlgELtMARpWlLNAmYJ7MQ3-0kUANHvZFtA",
+      "scope": "The proposition is the root count in Open Problem 2.6(i). Theorem 3.1 also locates the roots and supplies simplicity of the two nonzero roots. Corollary 3.2 concerns their later variation.",
+      "source_statement": "Rather arXiv:2604.08998v2, Open Problem 2.6(i), page 4, restates Alikhani, Brown, and Jahari Question 3.1."
+    },
+    "dependencies": "The target imports Mathlib and defines its own friendship adjacency and ordinary dominating-subset sum. The source correspondence uses sections 1 and 2 and the answer in Theorem 3.1.",
+    "domains": "The triangle count is a natural number restricted by positivity and parity. Finite subsets use the actual vertices of the graph, and the polynomial and root variable are real.",
+    "nonvacuity": "Positive even indices exist and the full vertex set dominates each graph. Its unique highest-degree monomial ensures finite real root sets.",
+    "preparer": "site-publication-038b8203a1c64a5bca6bf48bdcf6241f4a9758e1",
+    "reviewer": "site-review-feuttXK9lrlgELtMARpWlLNAmYJ7MQ3-0kUANHvZFtA",
+    "source_sha256": "2d471565d42320fdc9b3032ed2fb4f714065cf471baca85277aa76727ed73186",
+    "target_digest": "a2200d7b00b1f91cc993dba7e0050c4cff82e6138fe0ac5838056986c5e6425a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. Alikhani",
+      "J. I. Brown",
+      "S. Jahari"
+    ],
+    "locator": "Alikhani–Brown–Jahari, Question 3.1, as restated in Rather, arXiv:2604.08998v2, §2, Open Problem 2.6(i), printed and PDF p. 4.\n\nAlikhani、Brown 与 Jahari 的问题 3.1。Rather 在 arXiv:2604.08998v2 第 2 节开放问题 2.6(i) 重述，见印刷及 PDF 第 4 页。",
+    "path": "README.md",
+    "prior_credit": "Alikhani, Brown, and Jahari posed Question 3.1. Rather proved the affirmative answer in Theorem 3.1 of arXiv:2604.08998v2 (§3, printed and PDF pp. 5–6), identifying $0$ and one simple root in each of $(-2,-1)$ and $(-1,0)$ as the three real roots.\n\nAlikhani、Brown 与 Jahari 提出问题 3.1。Rather 在 arXiv:2604.08998v2 第 3 节定理 3.1（印刷及 PDF 第 5–6 页）给出肯定证明，三个实根分别是 $0$、$(-2,-1)$ 中的一个单根和 $(-1,0)$ 中的一个单根。",
+    "revision": "038b8203a1c64a5bca6bf48bdcf6241f4a9758e1",
+    "sha256": "2d471565d42320fdc9b3032ed2fb4f714065cf471baca85277aa76727ed73186"
+  },
+  "source_digest": "2d471565d42320fdc9b3032ed2fb4f714065cf471baca85277aa76727ed73186",
+  "sources": {
+    "README.md": {
+      "sha256": "2d471565d42320fdc9b3032ed2fb4f714065cf471baca85277aa76727ed73186"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The vertex `none` is the common hub. Each index has two outer vertices. -/\ndef FriendshipDominationRootTarget.adjacency {n : ℕ} :\n    Option (Fin n × Bool) → Option (Fin n × Bool) → Prop\n  | none, none => False\n  | none, some _ => True\n  | some _, none => True\n  | some u, some v => u.1 = v.1 ∧ u.2 ≠ v.2\n\n/-- The friendship graph formed from `n` triangles meeting at the hub. -/\ndef FriendshipDominationRootTarget.graph (n : ℕ) : SimpleGraph (Option (Fin n × Bool)) where\n  Adj := FriendshipDominationRootTarget.adjacency\n  symm := ⟨by\n    intro u v h\n    cases u with\n    | none => cases v <;> exact h\n    | some u =>\n      cases v with\n      | none => exact h\n      | some v =>\n        change u.1 = v.1 ∧ u.2 ≠ v.2 at h\n        change v.1 = u.1 ∧ v.2 ≠ u.2\n        exact ⟨h.1.symm, Ne.symm h.2⟩⟩\n  loopless := ⟨by\n    intro v h\n    cases v with\n    | none => exact h\n    | some v =>\n      change v.1 = v.1 ∧ v.2 ≠ v.2 at h\n      exact h.2 rfl⟩\n\n/-- The ordinary domination polynomial, with one monomial for each dominating subset. -/\nnoncomputable def FriendshipDominationRootTarget.polynomial (n : ℕ) : Polynomial ℝ := by\n  classical\n  let G := FriendshipDominationRootTarget.graph n\n  let dominatingSets := (Finset.univ : Finset (Option (Fin n × Bool))).powerset.filter\n    (fun S => ∀ v, v ∈ S ∨ ∃ w ∈ S, G.Adj v w)\n  exact dominatingSets.sum (fun S => (Polynomial.X : Polynomial ℝ) ^ S.card)\n\n/-- Alikhani–Brown–Jahari, Question 3.1, as restated in Rather, Open Problem 2.6(i). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → Even n →\n    Set.ncard {x : ℝ | (FriendshipDominationRootTarget.polynomial n).IsRoot x} = 3\n",
+    "state": "preparing",
+    "target_digest": "a2200d7b00b1f91cc993dba7e0050c4cff82e6138fe0ac5838056986c5e6425a"
+  },
+  "target_id": "proposition"
+}
